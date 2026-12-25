@@ -57,9 +57,11 @@
     var box = $(".nav-links");
     if (!box || !Array.isArray(d.navTop) || !d.navTop.length) { return; }
 
-    var kids = shown(d.navDropdown);
+    var links = shown(d.navDropdown);
     var cells = shown(d.navTop).map(function (i) {
       if (i.dropdown) {
+        /* only the links belonging to this dropdown; older links belong to Teams (n7) */
+        var kids = links.filter(function (k) { return (k.menu || "n7") === i.id; });
         if (!kids.length) { return ""; }
         return '<div class="dropdown"><button class="dropbtn" data-ngo="1" type="button" aria-haspopup="true" aria-expanded="false">' +
           esc(i.label) + '</button><div class="dropdown-content">' + kids.map(navLink).join("") + "</div></div>";
