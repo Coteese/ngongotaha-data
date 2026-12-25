@@ -173,6 +173,12 @@
       "label": "Women's Teams",
       "url": "womens-teams.html",
       "visible": true
+    },
+    {
+      "label": "Player Development",
+      "url": "https://coteese.github.io/ngongotaha-afc/player-development.html",
+      "visible": true,
+      "id": "dmy3fvnuw"
     }
   ],
   "coaches": [
