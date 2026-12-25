@@ -17,14 +17,6 @@
       "visible": true
     },
     {
-      "id": "n1",
-      "label": "About Us",
-      "url": "aboutus.html",
-      "newTab": false,
-      "dropdown": false,
-      "visible": true
-    },
-    {
       "id": "n2",
       "label": "Login",
       "url": "https://ngongotahaafc.friendlymanager.com",
