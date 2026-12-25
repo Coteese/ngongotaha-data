@@ -41,20 +41,20 @@
       "id": "nmy3g7k6n"
     },
     {
-      "id": "n3",
-      "label": "Registrations",
-      "url": "registrations.html",
-      "newTab": false,
-      "dropdown": false,
-      "visible": true
-    },
-    {
       "label": "Facilities",
       "url": "",
       "newTab": false,
       "dropdown": true,
       "visible": true,
       "id": "nmy3hb5ep"
+    },
+    {
+      "id": "n3",
+      "label": "Registrations",
+      "url": "registrations.html",
+      "newTab": false,
+      "dropdown": false,
+      "visible": true
     },
     {
       "label": "Our Club",
