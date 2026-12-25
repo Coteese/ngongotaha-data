@@ -25,20 +25,20 @@
       "id": "nmy3g5r4u"
     },
     {
-      "label": "Community",
-      "url": "",
-      "newTab": false,
-      "dropdown": true,
-      "visible": true,
-      "id": "nmy3g7k6n"
-    },
-    {
       "id": "n2",
       "label": "Login",
       "url": "https://ngongotahaafc.friendlymanager.com",
       "newTab": true,
       "dropdown": false,
       "visible": true
+    },
+    {
+      "label": "Community",
+      "url": "",
+      "newTab": false,
+      "dropdown": true,
+      "visible": true,
+      "id": "nmy3g7k6n"
     },
     {
       "label": "Facilities",
