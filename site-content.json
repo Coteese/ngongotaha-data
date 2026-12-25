@@ -49,18 +49,18 @@
       "id": "nmy3hex0t"
     },
     {
-      "id": "n2",
-      "label": "Login",
-      "url": "https://ngongotahaafc.friendlymanager.com",
-      "newTab": true,
-      "dropdown": false,
-      "visible": true
-    },
-    {
       "id": "n3",
       "label": "Registrations",
       "url": "registrations.html",
       "newTab": false,
+      "dropdown": false,
+      "visible": true
+    },
+    {
+      "id": "n2",
+      "label": "Login",
+      "url": "https://ngongotahaafc.friendlymanager.com",
+      "newTab": true,
       "dropdown": false,
       "visible": true
     }
