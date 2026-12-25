@@ -25,20 +25,20 @@
       "visible": true
     },
     {
-      "id": "n3",
-      "label": "Registrations",
-      "url": "registrations.html",
-      "newTab": false,
-      "dropdown": false,
-      "visible": true
-    },
-    {
       "label": "Programmes",
       "url": "",
       "newTab": false,
       "dropdown": true,
       "visible": true,
       "id": "nmy3g5r4u"
+    },
+    {
+      "id": "n3",
+      "label": "Registrations",
+      "url": "registrations.html",
+      "newTab": false,
+      "dropdown": false,
+      "visible": true
     },
     {
       "label": "Community",
