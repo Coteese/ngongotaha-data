@@ -49,20 +49,20 @@
       "visible": true
     },
     {
-      "id": "n3",
-      "label": "Registrations",
-      "url": "registrations.html",
-      "newTab": false,
-      "dropdown": false,
-      "visible": true
-    },
-    {
       "label": "Our Club",
       "url": "",
       "newTab": false,
       "dropdown": true,
       "visible": true,
       "id": "nmy3hex0t"
+    },
+    {
+      "id": "n3",
+      "label": "Registrations",
+      "url": "registrations.html",
+      "newTab": false,
+      "dropdown": false,
+      "visible": true
     }
   ],
   "news": [
