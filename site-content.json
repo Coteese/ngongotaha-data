@@ -200,6 +200,13 @@
       "url": "shop.html",
       "visible": true,
       "id": "dmy3hfi5w"
+    },
+    {
+      "menu": "nmy3hex0t",
+      "label": "About us",
+      "url": "aboutus.html",
+      "visible": true,
+      "id": "dmy3hgk3a"
     }
   ],
   "coaches": [
