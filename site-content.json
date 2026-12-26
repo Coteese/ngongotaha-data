@@ -203,18 +203,18 @@
       "id": "dmy3hchxh"
     },
     {
-      "menu": "nmy3hex0t",
-      "label": "About us",
-      "url": "aboutus.html",
-      "visible": true,
-      "id": "dmy3hgk3a"
-    },
-    {
       "label": "Youth Teams",
       "url": "youth.html",
       "menu": "n7",
       "visible": true,
       "id": "dmy51viuu"
+    },
+    {
+      "menu": "nmy3hex0t",
+      "label": "About us",
+      "url": "aboutus.html",
+      "visible": true,
+      "id": "dmy3hgk3a"
     },
     {
       "menu": "nmy3hex0t",
