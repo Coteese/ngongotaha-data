@@ -196,18 +196,18 @@
       "id": "dmy3h3gvm"
     },
     {
-      "menu": "nmy3hb5ep",
-      "label": "Venue & Bouncy Castle Hire",
-      "url": "hire.html",
-      "visible": true,
-      "id": "dmy3hchxh"
-    },
-    {
       "label": "Youth Teams",
       "url": "youth.html",
       "menu": "n7",
       "visible": true,
       "id": "dmy51viuu"
+    },
+    {
+      "menu": "nmy3hb5ep",
+      "label": "Venue & Bouncy Castle Hire",
+      "url": "hire.html",
+      "visible": true,
+      "id": "dmy3hchxh"
     },
     {
       "menu": "nmy3hex0t",
