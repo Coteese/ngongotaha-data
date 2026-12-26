@@ -228,6 +228,13 @@
       "menu": "nmy3hex0t",
       "visible": true,
       "id": "dmy43edt4"
+    },
+    {
+      "label": "Teams",
+      "url": "teams.html",
+      "menu": "n7",
+      "visible": true,
+      "id": "dmy43f38t"
     }
   ],
   "coaches": [
