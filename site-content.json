@@ -549,5 +549,17 @@
       "visible": true,
       "id": "cpmy440prq"
     }
+  ],
+  "pathwayArticles": [
+    {
+      "title": "Development test article",
+      "kicker": "",
+      "image": "https://coteese.github.io/ngongotaha-data/images/my452zku-20260905-104143.jpg",
+      "text": "",
+      "link": "",
+      "linkLabel": "Read more",
+      "visible": true,
+      "id": "pwmy4533j2"
+    }
   ]
 }
