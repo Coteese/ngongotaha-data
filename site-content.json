@@ -157,17 +157,17 @@
   ],
   "navDropdown": [
     {
-      "id": "d0",
-      "label": "Senior Teams",
-      "url": "senior-teams.html",
-      "visible": true
-    },
-    {
       "label": "Teams",
       "url": "teams.html",
       "menu": "n7",
       "visible": true,
       "id": "dmy43f38t"
+    },
+    {
+      "id": "d0",
+      "label": "Senior Teams",
+      "url": "senior-teams.html",
+      "visible": true
     },
     {
       "id": "d1",
