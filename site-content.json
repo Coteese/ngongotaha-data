@@ -488,5 +488,14 @@
     "hours": "8am - 4pm",
     "facebook": "https://www.facebook.com/NgongotahaAFC",
     "instagram": "https://www.instagram.com/ngongotahaafc/"
-  }
+  },
+  "contactEmails": [
+    {
+      "id": "ce1",
+      "label": "General enquiries",
+      "email": "info@ngongotahafootball.co.nz",
+      "text": "Questions about the club, teams or registrations.",
+      "visible": true
+    }
+  ]
 }
