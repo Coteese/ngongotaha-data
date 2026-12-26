@@ -2302,19 +2302,7 @@ const VIS = { k: "visible", type: "check", label: "Show on the website", def: tr
 function catOptions() {
   return (DATA.shopCategories || SEED.shopCategories()).map(function (c) { return { v: c.id, t: c.label }; });
 }
-/* The dropdown buttons in the top bar. The original Teams one (n7) comes first. */
-function menuOptions() {
-  return (DATA.navTop || SEED.navTop())
-    .filter(function (t) { return t.dropdown; })
-    .sort(function (a, b) { return (b.id === "n7") - (a.id === "n7"); })
-    .map(function (t) { return { v: t.id, t: t.label }; });
-}
 
-function menuName(id) {
-  const opts = menuOptions();
-  const hit = opts.filter(function (o) { return o.v === (id || "n7"); })[0];
-  return hit ? hit.t : "No menu";
-}
 const PAGES = [
   { label: "Home Page", sections: [
     { name: "Latest from the club", build: function (h) { listEditor(h, {
@@ -2351,16 +2339,11 @@ const PAGES = [
         { k: "newTab", type: "check", label: "Open in a new tab" },
         { k: "dropdown", type: "check", label: "This is the dropdown menu button (opens the links from “Dropdown menu links”)" },
         VIS] }); } },
-        { name: "Dropdown menu links", build: function (h) { listEditor(h, {
+    { name: "Dropdown menu links", build: function (h) { listEditor(h, {
       key: "navDropdown", label: "dropdown link", seed: SEED.navDropdown, idPrefix: "d",
-      note: "Pick which dropdown each link belongs to. Links within a dropdown show in the order listed here.",
-      title: function (i) { return i.label; },
-      meta: function (i) { return menuName(i.menu) + " · " + i.url; },
-      fields: [
-        { k: "menu", type: "select", label: "Which dropdown", options: menuOptions },
-        { k: "label", label: "Wording", req: true },
-        { k: "url", label: "Page address", req: true },
-        VIS] }); } }
+      note: "The links inside the Teams dropdown. Remove or hide “Women's Teams” here, for example.",
+      title: function (i) { return i.label; }, meta: function (i) { return i.url; },
+      fields: [{ k: "label", label: "Wording", req: true }, { k: "url", label: "Page address", req: true }, VIS] }); } }
   ] },
 
   { label: "Seniors Page", sections: [
@@ -2438,6 +2421,36 @@ const PAGES = [
       beforeSave: function (n) { if (!n.id || /^cat/.test(n.id)) { n.id = slug(n.label) || n.id; } },
       title: function (i) { return i.label; }, meta: function () { return ""; },
       fields: [{ k: "label", label: "Category name", req: true }] }); } }
+  ] },
+
+  { label: "Development Page", sections: [
+    { name: "Articles", build: function (h) { listEditor(h, {
+      key: "pathwayArticles", label: "article", idPrefix: "pw", addFirst: true,
+      note: "Articles shown near the bottom of the Player Development Pathway page. Add a photo, a heading, some text and (optionally) a link to a longer story or document. If there are no articles, that section is hidden.",
+      title: function (i) { return i.title; }, meta: function (i) { return (i.kicker || "") + (i.link ? " · has link" : ""); },
+      fields: [
+        { k: "title", label: "Heading", req: true },
+        { k: "kicker", label: "Small label above the heading", hint: "e.g. UNDER 15s UPDATE" },
+        { k: "image", type: "image", label: "Photo" },
+        { k: "text", type: "textarea", label: "Text", rows: 6, hint: "Blank line = new paragraph. **bold** supported." },
+        { k: "link", label: "Link (optional)", hint: "Full web address, e.g. https://example.co.nz/document" },
+        { k: "linkLabel", label: "Link button wording", def: "Read more" },
+        VIS] }); } }
+  ] },
+
+  { label: "Programs Page", sections: [
+    { name: "Upcoming programs", build: function (h) { listEditor(h, {
+      key: "programs", label: "program", idPrefix: "pr", addFirst: true,
+      note: "Each program shows as a large poster with a Key info box beside it (or under it on phones). Upload the poster as a portrait 2:3 image, for example 1200 x 1800. If there are no visible programs, the page says there are none. Delete or untick a program once it has finished.",
+      title: function (i) { return i.title; }, meta: function (i) { return (i.kicker || "") + (i.link ? " · has link" : ""); },
+      fields: [
+        { k: "title", label: "Program name", req: true, hint: "e.g. Summer Futsal" },
+        { k: "kicker", label: "Small label above the name", hint: "e.g. STARTS 3 FEBRUARY" },
+        { k: "image", type: "image", label: "Poster (portrait 2:3)", max: 1400 },
+        { k: "keyInfo", type: "textarea", label: "Key info", rows: 6, hint: "Dates, times, cost, who it is for. Blank line = new paragraph. **bold** supported." },
+        { k: "link", label: "Link (optional)", hint: "Full web address, e.g. a Google Form. Opens when the poster or button is pressed." },
+        { k: "linkLabel", label: "Button wording", def: "Register now" },
+        VIS] }); } }
   ] },
 
   { label: "CR1 Page", sections: [
