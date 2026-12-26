@@ -88,6 +88,13 @@
       border: 1px solid rgba(255,145,77,0.5);
     }
 
+    .tab-group { margin-bottom: 18px; }
+    .tab-group-label { margin: 0 0 8px 2px; color: var(--text-muted, #aaa); font-size: 11px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; }
+    .tab-group .tabs { margin-bottom: 0; }
+    .tab-group .tabs .admin-btn { flex: 1 1 140px; }
+    .crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 16px; padding: 12px 16px; background: rgba(255,145,77,0.08); border-left: 3px solid var(--orange-light); border-radius: 0 10px 10px 0; font-size: 14px; color: #ddd; }
+    .crumb b { color: #fff; }
+    .crumb small { color: var(--text-muted, #aaa); font-size: 12px; }
     .field { margin-bottom: 18px; }
     .field label {
       display: block; margin-bottom: 7px;
@@ -235,7 +242,8 @@
   <div id="appSection" hidden>
 
     <!-- One tab per website page. Sub-tabs appear under it. -->
-    <div class="tabs" id="tabs"></div>
+    <div id="tabs"></div>
+    <div class="crumb" id="crumb"></div>
     <div class="tabs" id="subs"></div>
 
     <!-- Website editor panel (filled in by the script) -->
@@ -2190,6 +2198,16 @@ const SEED = {
       return { id: "n" + i, label: r[0], url: r[1], newTab: !!r[2], dropdown: !!r[3], visible: true };
     });
   },
+  teamsCards: function () {
+    return [
+      { id: "tc1", kicker: "SENIOR FOOTBALL", title: "Senior Teams", text: "Men's and women's senior football, from our First Team in the LOTTO NRFL Southern Conference through to our Bay of Plenty teams.", image: "mens.jpg", link: "senior-teams.html", linkLabel: "View Senior Teams", visible: true },
+      { id: "tc2", kicker: "JUNIOR & YOUTH FOOTBALL", title: "Junior & Youth Teams", text: "From our youngest players through to our junior grades, with a clear pathway as players grow.", image: "cr2.jpg", link: "junior-teams.html", linkLabel: "View Junior Teams", visible: true },
+      { id: "tc3", kicker: "WOMEN'S FOOTBALL", title: "Women's Teams", text: "A new chapter for the club. Join the beginning of women's football at Ngongotahā.", image: "ngo-jessie.jpg", link: "womens-teams.html", linkLabel: "View Women's Teams", visible: true }
+    ];
+  },
+  contactEmails: function () {
+    return [{ id: "ce1", label: "General enquiries", email: "info@ngongotahafootball.co.nz", text: "Questions about the club, teams or registrations.", visible: true }];
+  },
   navDropdown: function () {
     return [["Senior Teams", "senior-teams.html"], ["Junior Teams", "junior-teams.html"], ["Women's Teams", "womens-teams.html"]].map(function (r, i) {
       return { id: "d" + i, label: r[0], url: r[1], visible: true };
@@ -2346,6 +2364,63 @@ const PAGES = [
       fields: [{ k: "label", label: "Wording", req: true }, { k: "url", label: "Page address", req: true }, VIS] }); } }
   ] },
 
+  { label: "Teams Page", sections: [
+    { name: "Page text", build: function (h) { formEditor(h, {
+      key: "teamsPage", label: "teams page text",
+      note: "The words at the top and bottom of the Teams page. Leave a box empty to keep the standard wording.",
+      fields: [
+        { k: "intro", type: "textarea", label: "Intro paragraph", rows: 4, hint: "Shown above the team cards." },
+        { k: "ctaHeading", label: "Bottom box heading", def: "Ready To Join Us?" },
+        { k: "ctaText", type: "textarea", label: "Bottom box text", rows: 3 }] }); } },
+    { name: "Team cards", build: function (h) { listEditor(h, {
+      key: "teamsCards", label: "card", seed: SEED.teamsCards, idPrefix: "tc",
+      note: "The big cards on the Teams page (Senior, Junior and Women's). Untick “Show on the website” to hide one, for example if the Women's page is retired. Page address is the page the card opens, e.g. senior-teams.html.",
+      title: function (i) { return i.title; }, meta: function (i) { return (i.kicker || "") + " → " + (i.link || "no link"); },
+      fields: [
+        { k: "kicker", label: "Small label", hint: "e.g. SENIOR FOOTBALL" },
+        { k: "title", label: "Heading", req: true },
+        { k: "image", type: "image", label: "Photo", max: 1200 },
+        { k: "text", type: "textarea", label: "Short description", rows: 3 },
+        { k: "link", label: "Page address", hint: "e.g. senior-teams.html" },
+        { k: "linkLabel", label: "Button wording", def: "View teams" },
+        VIS] }); } }
+  ] },
+
+  { label: "Contact Page", sections: [
+    { name: "Club details", build: function (h) { formEditor(h, {
+      key: "contactInfo", label: "contact details",
+      note: "The main details on the Contact page. Leave anything blank to hide it.",
+      fields: [
+        { k: "intro", type: "textarea", label: "Intro paragraph", rows: 3 },
+        { k: "phone", label: "Phone number" },
+        { k: "address", type: "textarea", label: "Address", rows: 3, hint: "One line per row." },
+        { k: "mapLink", label: "Map link (optional)", hint: "A Google Maps link. Shows a “Get directions” button." },
+        { k: "hours", type: "textarea", label: "Opening hours / when to reach us", rows: 3 },
+        { k: "facebook", label: "Facebook link" },
+        { k: "instagram", label: "Instagram link" }] }); } },
+    { name: "Email addresses", build: function (h) { listEditor(h, {
+      key: "contactEmails", label: "email", seed: SEED.contactEmails, idPrefix: "ce",
+      note: "Each email shows as a card on the Contact page and opens the person's email app when pressed. Change the address here whenever it changes.",
+      title: function (i) { return i.label; }, meta: function (i) { return i.email; },
+      fields: [
+        { k: "label", label: "What it is for", req: true, hint: "e.g. Registrations" },
+        { k: "email", label: "Email address", req: true },
+        { k: "text", label: "Short description", hint: "e.g. Questions about signing up" },
+        VIS] }); } },
+    { name: "People", build: function (h) { listEditor(h, {
+      key: "contactPeople", label: "person", idPrefix: "cp", addFirst: false,
+      note: "The club contacts shown with a photo, such as the President or a team manager. Use ▲ ▼ to set the order. If you remove everyone, the section is hidden.",
+      title: function (i) { return i.name; }, meta: function (i) { return i.role; },
+      fields: [
+        { k: "role", label: "Role", req: true, hint: "e.g. President" },
+        { k: "name", label: "Name", req: true },
+        { k: "image", type: "image", label: "Photo (optional)", max: 800 },
+        { k: "email", label: "Email (optional)" },
+        { k: "phone", label: "Phone (optional)" },
+        { k: "bio", type: "textarea", label: "Short note (optional)", rows: 3 },
+        VIS] }); } }
+  ] },
+
   { label: "Seniors Page", sections: [
     { name: "Coaching staff", build: function (h) { listEditor(h, {
       key: "coaches", label: "coach", seed: SEED.coaches, idPrefix: "c",
@@ -2460,14 +2535,36 @@ const PAGES = [
 
 const OLD_PANELS = ["matchesPanel", "teamsPanel", "cr1Panel"];
 
+const TAB_META = {
+  "Home Page": ["Main pages", "🏠", "index.html"],
+  "Teams Page": ["Main pages", "👥", "teams.html"],
+  "Contact Page": ["Main pages", "✉️", "contact.html"],
+  "Top Bar": ["Main pages", "🧭", "every page"],
+  "Seniors Page": ["Football", "⚽", "senior-teams.html"],
+  "Juniors Page": ["Football", "🧒", "junior-teams.html"],
+  "Development Page": ["Football", "📈", "player-development.html"],
+  "Programs Page": ["Football", "📅", "programs.html"],
+  "CR1 Page": ["Football", "🗓️", "cr1.html"],
+  "Hire Page": ["Club extras", "🏠", "hire.html"],
+  "Club Shop": ["Club extras", "🛍️", "shop.html"]
+};
+const GROUP_ORDER = ["Main pages", "Football", "Club extras"];
+let tabButtons = [];
+
 function showPage(i, s) {
   const pg = PAGES[i];
   const subIndex = s || 0;
   const sec = pg.sections[subIndex];
+  const meta = TAB_META[pg.label] || ["", "", ""];
 
-  Array.prototype.forEach.call($("tabs").children, function (b, n) {
-    b.className = "admin-btn" + (n === i ? "" : " inactive");
-  });
+  tabButtons.forEach(function (b, n) { b.className = "admin-btn" + (n === i ? "" : " inactive"); });
+  try { localStorage.setItem("ngoAdminView", i + "," + subIndex); } catch (e) { /* ignore */ }
+
+  const cr = $("crumb");
+  cr.textContent = "";
+  cr.appendChild(el("b", "", pg.label));
+  if (pg.sections.length > 1) { cr.appendChild(el("span", "", "›  " + sec.name)); }
+  if (meta[2]) { cr.appendChild(el("small", "", "Changes show on: " + meta[2])); }
 
   const subs = $("subs");
   subs.textContent = "";
@@ -2489,13 +2586,30 @@ function showPage(i, s) {
 function buildTabs() {
   const t = $("tabs");
   t.textContent = "";
-  PAGES.forEach(function (p, i) {
-    const b = el("button", "admin-btn", p.label);
-    b.type = "button";
-    b.onclick = function () { showPage(i, 0); };
-    t.appendChild(b);
+  tabButtons = [];
+  GROUP_ORDER.forEach(function (g) {
+    const wrap = el("div", "tab-group");
+    wrap.appendChild(el("p", "tab-group-label", g));
+    const row = el("div", "tabs");
+    PAGES.forEach(function (p, i) {
+      const m = TAB_META[p.label] || ["Main pages", "", ""];
+      if (m[0] !== g) { return; }
+      const b = el("button", "admin-btn", (m[1] ? m[1] + " " : "") + p.label);
+      b.type = "button";
+      b.onclick = function () { showPage(i, 0); };
+      tabButtons[i] = b;
+      row.appendChild(b);
+    });
+    wrap.appendChild(row);
+    t.appendChild(wrap);
   });
-  showPage(0, 0);
+  let a = 0, b = 0;
+  try {
+    const v = (localStorage.getItem("ngoAdminView") || "").split(",");
+    a = parseInt(v[0], 10) || 0; b = parseInt(v[1], 10) || 0;
+  } catch (e) { /* ignore */ }
+  if (!PAGES[a] || !PAGES[a].sections[b]) { a = 0; b = 0; }
+  showPage(a, b);
 }
 
 
