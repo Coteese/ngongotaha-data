@@ -714,7 +714,8 @@
       "tag": "",
       "link": "senior-teams.html",
       "linkLabel": "Meet the seniors",
-      "visible": true
+      "visible": true,
+      "team": "seniorMen"
     },
     {
       "id": "pm9",
