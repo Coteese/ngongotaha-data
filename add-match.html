@@ -1937,7 +1937,7 @@ function buildFields(fields, item) {
 
     if (f.type === "textarea") {
       inp = document.createElement("textarea");
-      inp.value = v || "";
+      inp.value = v == null ? (f.def == null ? "" : f.def) : v;
       if (f.rows) { inp.style.minHeight = (f.rows * 26) + "px"; }
 
     } else if (f.type === "select") {
@@ -2213,10 +2213,18 @@ const SEED = {
       { id: "pm10", kind: "extra", label: "Walking football, ages 45+", title: "Can't run anymore?", text: "Still want to get out and kick a ball? This one's for you. Interested? Let us know.", format: "play", tag: "", link: "contact.html", linkLabel: "Get in touch", visible: true }
     ];
   },
+  youthSections: function () {
+    return [
+      { id: "ys1", kicker: "THE NEXT STEP", title: "Under 15s and 16s", text: "We would love to add Under 15 and Under 16 football to our pathway, so players can keep progressing at their home club after our junior grades.\n\nWhether a team goes ahead depends on how many players are interested, which is why we are asking for expressions of interest.", visible: true },
+      { id: "ys2", kicker: "THE STEP BEFORE SENIORS", title: "Bay Division 1", text: "Bay Division 1 is the step between youth football and our men's team. It is not a youth league: our young players face senior men aged roughly 18 to 35, in a league that is a great introduction to senior football without being the hardest level.\n\nPlayers are coached by some of the best coaches in Rotorua and get the chance to learn from experienced players.", visible: true },
+      { id: "ys3", kicker: "HOW IT WORKS", title: "Register Your Interest", text: "Fill in the short form below. Registering your interest is not a registration and not a commitment. It simply tells us how many players are keen, so we can decide what we are able to offer.\n\nWe will be in touch once we know more.", visible: true }
+    ];
+  },
   teamsCards: function () {
     return [
       { id: "tc1", kicker: "SENIOR FOOTBALL", title: "Senior Teams", text: "Men's and women's senior football, from our First Team in the LOTTO NRFL Southern Conference through to our Bay of Plenty teams.", image: "mens.jpg", link: "senior-teams.html", linkLabel: "View Senior Teams", visible: true },
       { id: "tc2", kicker: "JUNIOR & YOUTH FOOTBALL", title: "Junior & Youth Teams", text: "From our youngest players through to our junior grades, with a clear pathway as players grow.", image: "cr2.jpg", link: "junior-teams.html", linkLabel: "View Junior Teams", visible: true },
+      { id: "tc4", kicker: "YOUTH FOOTBALL", title: "Youth Teams", text: "The next steps on our pathway. We are looking for expressions of interest in Under 15/16 and Bay Division 1 football.", image: "mens.jpg", link: "youth.html", linkLabel: "Register your interest", visible: true },
       { id: "tc3", kicker: "WOMEN'S FOOTBALL", title: "Women's Teams", text: "A new chapter for the club. Join the beginning of women's football at Ngongotahā.", image: "ngo-jessie.jpg", link: "womens-teams.html", linkLabel: "View Women's Teams", visible: true }
     ];
   },
@@ -2336,6 +2344,8 @@ function catOptions() {
   return (DATA.shopCategories || SEED.shopCategories()).map(function (c) { return { v: c.id, t: c.label }; });
 }
 
+const TEAM_OPTIONS = [{ v: "", t: "Automatic" }, { v: "senior", t: "Senior Teams" }, { v: "seniorMen", t: "Senior Men's Team" }, { v: "bay1", t: "Bay Division 1" }, { v: "youth", t: "Youth Teams" }, { v: "junior", t: "Junior Teams" }, { v: "womens", t: "Women's Teams" }];
+
 function menuOptions() {
   const tops = (DATA.navTop || SEED.navTop()).filter(function (x) { return x.dropdown; });
   const o = tops.map(function (x) { return { v: x.id, t: x.label }; });
@@ -2401,6 +2411,16 @@ const PAGES = [
         { k: "intro", type: "textarea", label: "Intro paragraph", rows: 4, hint: "Shown above the team cards." },
         { k: "ctaHeading", label: "Bottom box heading", def: "Ready To Join Us?" },
         { k: "ctaText", type: "textarea", label: "Bottom box text", rows: 3 }] }); } },
+    { name: "Teams on/off", build: function (h) { formEditor(h, {
+      key: "teamsOn", label: "teams on/off",
+      note: "Tick the teams the club is running. Untick one to hide it everywhere on the website at once: its card on the Teams page, its stage on the pathway map, its link in the top bar, its card on the home page, and its page itself (visitors see a friendly “not available” message). Nothing is deleted. Tick it again and it all comes back.",
+      fields: [
+        { k: "senior", type: "check", label: "Senior Teams (senior-teams.html, Over 35s)", def: true },
+        { k: "seniorMen", type: "check", label: "Senior Men's Team (top step on the pathway)", def: true },
+        { k: "bay1", type: "check", label: "Bay Division 1 (pathway step)", def: true },
+        { k: "youth", type: "check", label: "Youth Teams (youth.html, Under 15/16)", def: true },
+        { k: "junior", type: "check", label: "Junior Teams (junior-teams.html, ages 3–13)", def: true },
+        { k: "womens", type: "check", label: "Women's Teams (womens-teams.html)", def: true }] }); } },
     { name: "Pathway map", build: function (h) { listEditor(h, {
       key: "pathwayMap", label: "stage", seed: SEED.pathwayMap, idPrefix: "pm",
       note: "The clickable pathway on the Teams page, shown in this order (use ▲ ▼). Each stage opens the page you set. “Pathway step” shows in the main grid, “Top step” is the highlighted orange card, and “Beyond the pathway” shows underneath under “And you never have to stop”. A stage with “Small tag” text (e.g. Coming soon) gets a dashed pitch.",
@@ -2408,6 +2428,7 @@ const PAGES = [
       fields: [
         { k: "kind", type: "select", label: "Type", options: [{ v: "step", t: "Pathway step" }, { v: "top", t: "Top step (highlighted)" }, { v: "extra", t: "Beyond the pathway" }] },
         { k: "label", label: "Age / label", req: true, hint: "e.g. Ages 5–7" },
+        { k: "team", type: "select", label: "Belongs to team (for the Teams on/off switches)", options: TEAM_OPTIONS, hint: "Leave on Automatic unless this card is wrong." },
         { k: "title", label: "Heading", req: true },
         { k: "text", type: "textarea", label: "Short description", rows: 4 },
         { k: "format", type: "select", label: "Pitch picture", options: [{ v: "play", t: "Free play" }, { v: "3v3", t: "3v3" }, { v: "5v5", t: "5v5" }, { v: "7v7", t: "7v7" }, { v: "9v9", t: "9v9" }, { v: "11v11", t: "11v11" }] },
@@ -2421,6 +2442,7 @@ const PAGES = [
       title: function (i) { return i.title; }, meta: function (i) { return (i.kicker || "") + " → " + (i.link || "no link"); },
       fields: [
         { k: "kicker", label: "Small label", hint: "e.g. SENIOR FOOTBALL" },
+        { k: "team", type: "select", label: "Belongs to team (for the Teams on/off switches)", options: TEAM_OPTIONS, hint: "Leave on Automatic unless this card is wrong." },
         { k: "title", label: "Heading", req: true },
         { k: "image", type: "image", label: "Photo", max: 1200 },
         { k: "text", type: "textarea", label: "Short description", rows: 3 },
@@ -2556,6 +2578,34 @@ const PAGES = [
         VIS] }); } }
   ] },
 
+  { label: "Youth Page", sections: [
+    { name: "Page text", build: function (h) { formEditor(h, {
+      key: "youthPage", label: "youth page text",
+      note: "The words on the Youth page. Empty boxes keep the standard wording. If the youth teams do not go ahead, change the notice here, or switch Youth Teams off under Teams Page › Teams on/off.",
+      fields: [
+        { k: "badge", label: "Small badge", def: "Expressions of interest open" },
+        { k: "heading", label: "Main heading", def: "Be Part Of What Comes Next" },
+        { k: "heroText", type: "textarea", label: "Top banner sentence", rows: 2, def: "Under 15/16 football and Bay Division 1, the step before our men's team." },
+        { k: "intro", type: "textarea", label: "Intro paragraph", rows: 4, def: "Ngongotahā AFC is working on the next steps of our player pathway: youth football and a step before the men's team. We want to hear from players who would like to be part of it." },
+        { k: "noticeTitle", label: "Notice heading", def: "Teams not yet confirmed" },
+        { k: "noticeText", type: "textarea", label: "Notice text", rows: 3, def: "These teams have not been confirmed. Whether they go ahead depends on player interest and numbers. Registering your interest does not guarantee a place in a team." },
+        { k: "eoiHeading", label: "Interest box heading", def: "Register Your Interest" },
+        { k: "eoiText", type: "textarea", label: "Interest box text", rows: 3, def: "It takes about a minute. Tell us who you are and which team you are interested in." },
+        { k: "eoiLink", label: "Form link (Google Form)", def: "https://docs.google.com/forms/d/e/1FAIpQLSdGhNtGwSaTOu9NTs4q01jJy6tP_Dt1vS5qHCrOfolgIQykEQ/viewform?usp=sharing&ouid=102688686813723825472" },
+        { k: "eoiLabel", label: "Button wording", def: "Register Your Interest" },
+        { k: "eoiNote", label: "Small print under the button", def: "Opens a Google Form in a new tab." }] }); } },
+    { name: "Content boxes", build: function (h) { listEditor(h, {
+      key: "youthSections", label: "box", seed: SEED.youthSections, idPrefix: "ys",
+      note: "The boxes of information on the Youth page, in this order (use ▲ ▼). Add a box for anything you need to explain, or untick “Show on the website” to hide one without deleting it.",
+      title: function (i) { return i.title; }, meta: function (i) { return i.kicker || ""; },
+      fields: [
+        { k: "kicker", label: "Small label", hint: "e.g. THE NEXT STEP" },
+        { k: "title", label: "Heading", req: true },
+        { k: "image", type: "image", label: "Photo (optional)", max: 1000 },
+        { k: "text", type: "textarea", label: "Text", rows: 6, hint: "Blank line = new paragraph. **bold** supported." },
+        VIS] }); } }
+  ] },
+
   { label: "Programs Page", sections: [
     { name: "Upcoming programs", build: function (h) { listEditor(h, {
       key: "programs", label: "program", idPrefix: "pr", addFirst: true,
@@ -2586,6 +2636,7 @@ const TAB_META = {
   "Seniors Page": ["Football", "⚽", "senior-teams.html"],
   "Juniors Page": ["Football", "🧒", "junior-teams.html"],
   "Development Page": ["Football", "📈", "player-development.html"],
+  "Youth Page": ["Football", "🎯", "youth.html"],
   "Programs Page": ["Football", "📅", "programs.html"],
   "CR1 Page": ["Football", "🗓️", "cr1.html"],
   "Hire Page": ["Club extras", "🏠", "hire.html"],
