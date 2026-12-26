@@ -171,17 +171,17 @@
       "visible": true
     },
     {
-      "id": "d1",
-      "label": "Junior Teams",
-      "url": "junior-teams.html",
-      "visible": true
-    },
-    {
       "label": "Youth Teams",
       "url": "youth.html",
       "menu": "n7",
       "visible": true,
       "id": "dmy51viuu"
+    },
+    {
+      "id": "d1",
+      "label": "Junior Teams",
+      "url": "junior-teams.html",
+      "visible": true
     },
     {
       "id": "d2",
