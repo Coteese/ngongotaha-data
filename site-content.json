@@ -216,18 +216,18 @@
       "id": "dmy41yrlx"
     },
     {
-      "menu": "nmy3hex0t",
-      "label": "Sponsors",
-      "url": "sponsors.html",
-      "visible": true,
-      "id": "dmy424cty"
-    },
-    {
       "label": "Teams",
       "url": "teams.html",
       "menu": "n7",
       "visible": true,
       "id": "dmy43f38t"
+    },
+    {
+      "menu": "nmy3hex0t",
+      "label": "Sponsors",
+      "url": "sponsors.html",
+      "visible": true,
+      "id": "dmy424cty"
     },
     {
       "label": "Contact us",
