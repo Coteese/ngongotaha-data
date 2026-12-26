@@ -175,17 +175,17 @@
       "visible": true
     },
     {
-      "label": "Player Development",
-      "url": "player-development.html",
-      "visible": true,
-      "id": "dmy3fvnuw"
-    },
-    {
       "label": "Teams",
       "url": "teams.html",
       "menu": "n7",
       "visible": true,
       "id": "dmy43f38t"
+    },
+    {
+      "label": "Player Development",
+      "url": "player-development.html",
+      "visible": true,
+      "id": "dmy3fvnuw"
     },
     {
       "menu": "nmy3g5r4u",
