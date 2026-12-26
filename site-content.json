@@ -217,18 +217,18 @@
       "id": "dmy3hfi5w"
     },
     {
-      "menu": "nmy3g5r4u",
-      "label": "Programs",
-      "url": "programs.html",
-      "visible": true,
-      "id": "dmy41yrlx"
-    },
-    {
       "label": "Youth Teams",
       "url": "youth.html",
       "menu": "n7",
       "visible": true,
       "id": "dmy51viuu"
+    },
+    {
+      "menu": "nmy3g5r4u",
+      "label": "Programs",
+      "url": "programs.html",
+      "visible": true,
+      "id": "dmy41yrlx"
     },
     {
       "menu": "nmy3hex0t",
