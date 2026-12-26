@@ -224,18 +224,18 @@
       "id": "dmy41yrlx"
     },
     {
-      "menu": "nmy3hex0t",
-      "label": "Sponsors",
-      "url": "sponsors.html",
-      "visible": true,
-      "id": "dmy424cty"
-    },
-    {
       "label": "Youth Teams",
       "url": "youth.html",
       "menu": "n7",
       "visible": true,
       "id": "dmy51viuu"
+    },
+    {
+      "menu": "nmy3hex0t",
+      "label": "Sponsors",
+      "url": "sponsors.html",
+      "visible": true,
+      "id": "dmy424cty"
     },
     {
       "label": "Contact Us",
