@@ -446,16 +446,6 @@
   ],
   "programs": [
     {
-      "title": "Kick For Cause",
-      "kicker": "",
-      "image": "https://coteese.github.io/ngongotaha-data/images/my42hj7h-kick-for-a-cause-rotorua-chari.png",
-      "keyInfo": "Sunday March 7th",
-      "link": "",
-      "linkLabel": "Register now",
-      "visible": true,
-      "id": "prmy42i0vs"
-    },
-    {
       "title": "Children's First Community Project",
       "kicker": "Completely free each Saturday",
       "image": "https://coteese.github.io/ngongotaha-data/images/my42fcyq-children-first-community-footb.png",
@@ -464,6 +454,16 @@
       "linkLabel": "",
       "visible": true,
       "id": "prmy42gv1a"
+    },
+    {
+      "title": "Kick For Cause",
+      "kicker": "",
+      "image": "https://coteese.github.io/ngongotaha-data/images/my42hj7h-kick-for-a-cause-rotorua-chari.png",
+      "keyInfo": "Sunday March 7th",
+      "link": "",
+      "linkLabel": "Register now",
+      "visible": true,
+      "id": "prmy42i0vs"
     }
   ]
 }
