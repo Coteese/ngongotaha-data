@@ -169,17 +169,17 @@
       "visible": true
     },
     {
-      "id": "d2",
-      "label": "Women's Teams",
-      "url": "womens-teams.html",
-      "visible": true
-    },
-    {
       "label": "Teams",
       "url": "teams.html",
       "menu": "n7",
       "visible": true,
       "id": "dmy43f38t"
+    },
+    {
+      "id": "d2",
+      "label": "Women's Teams",
+      "url": "womens-teams.html",
+      "visible": true
     },
     {
       "label": "Player Development",
