@@ -189,18 +189,18 @@
       "id": "dmy3fvnuw"
     },
     {
-      "menu": "nmy3g5r4u",
-      "label": "Children First Project",
-      "url": "cr1.html",
-      "visible": true,
-      "id": "dmy3h3gvm"
-    },
-    {
       "label": "Youth Teams",
       "url": "youth.html",
       "menu": "n7",
       "visible": true,
       "id": "dmy51viuu"
+    },
+    {
+      "menu": "nmy3g5r4u",
+      "label": "Children First Project",
+      "url": "cr1.html",
+      "visible": true,
+      "id": "dmy3h3gvm"
     },
     {
       "menu": "nmy3hb5ep",
