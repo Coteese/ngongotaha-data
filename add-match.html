@@ -2321,6 +2321,16 @@ function catOptions() {
   return (DATA.shopCategories || SEED.shopCategories()).map(function (c) { return { v: c.id, t: c.label }; });
 }
 
+function menuOptions() {
+  const tops = (DATA.navTop || SEED.navTop()).filter(function (x) { return x.dropdown; });
+  const o = tops.map(function (x) { return { v: x.id, t: x.label }; });
+  return o.length ? o : [{ v: "n7", t: "Ngongotahā Teams" }];
+}
+function menuName(id) {
+  const m = menuOptions().filter(function (o) { return o.v === id; })[0];
+  return m ? m.t : id;
+}
+
 const PAGES = [
   { label: "Home Page", sections: [
     { name: "Latest from the club", build: function (h) { listEditor(h, {
@@ -2359,9 +2369,13 @@ const PAGES = [
         VIS] }); } },
     { name: "Dropdown menu links", build: function (h) { listEditor(h, {
       key: "navDropdown", label: "dropdown link", seed: SEED.navDropdown, idPrefix: "d",
-      note: "The links inside the Teams dropdown. Remove or hide “Women's Teams” here, for example.",
-      title: function (i) { return i.label; }, meta: function (i) { return i.url; },
-      fields: [{ k: "label", label: "Wording", req: true }, { k: "url", label: "Page address", req: true }, VIS] }); } }
+      note: "The links inside each dropdown menu. Pick which dropdown a link belongs to with “Which dropdown menu”. To make a new dropdown, first add a link under “Top bar links” and tick “This is the dropdown menu button”.",
+      title: function (i) { return i.label; }, meta: function (i) { return menuName(i.menu || "n7") + " · " + i.url; },
+      fields: [
+        { k: "label", label: "Wording", req: true },
+        { k: "url", label: "Page address", req: true, hint: "e.g. senior-teams.html" },
+        { k: "menu", type: "select", label: "Which dropdown menu", options: menuOptions },
+        VIS] }); } }
   ] },
 
   { label: "Teams Page", sections: [
