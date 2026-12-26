@@ -183,17 +183,17 @@
       "visible": true
     },
     {
-      "label": "Player Development",
-      "url": "player-development.html",
-      "visible": true,
-      "id": "dmy3fvnuw"
-    },
-    {
       "label": "Youth Teams",
       "url": "youth.html",
       "menu": "n7",
       "visible": true,
       "id": "dmy51viuu"
+    },
+    {
+      "label": "Player Development",
+      "url": "player-development.html",
+      "visible": true,
+      "id": "dmy3fvnuw"
     },
     {
       "menu": "nmy3g5r4u",
