@@ -46,7 +46,17 @@
   }
 
   function bg(u) { return "background-image:url('" + esc(u) + "')"; }
-  function shown(a) { return (a || []).filter(function (x) { return x.visible !== false; }); }
+  /* Teams switched off in the admin (Teams Page > Teams on/off) are hidden everywhere they appear. */
+  var TEAMS_ON = {};
+  var TEAM_PAGES = { "senior-teams.html": "senior", "junior-teams.html": "junior", "youth.html": "youth", "womens-teams.html": "womens" };
+  var TEAM_IDS = { pm1: "junior", pm2: "junior", pm3: "junior", pm4: "junior", pm5: "junior", pm6: "youth", pm7: "bay1", pm8: "seniorMen", pm9: "senior" };
+  function teamOf(x) {
+    if (x.team) { return x.team; }
+    if (TEAM_IDS[x.id]) { return TEAM_IDS[x.id]; }
+    return TEAM_PAGES[String(x.link || x.url || "").split(/[#?]/)[0]] || "";
+  }
+  function isOff(x) { var t = teamOf(x); return !!t && TEAMS_ON[t] === false; }
+  function shown(a) { return (a || []).filter(function (x) { return x.visible !== false && !isOff(x); }); }
 
   /* ---------------- TOP BAR ---------------- */
 
@@ -361,6 +371,61 @@
     if (window.pdObserve) { window.pdObserve(sec || document); }
   }
 
+  /* ---------------- TEAMS ON/OFF: homepage cards + direct page visits ---------------- */
+
+  function renderTeamToggles(d) {
+    document.querySelectorAll("[data-team]").forEach(function (n) {
+      n.hidden = TEAMS_ON[n.getAttribute("data-team")] === false;
+      n.style.display = n.hidden ? "none" : "";
+    });
+
+    var f = location.pathname.split("/").pop() || "index.html";
+    if (!/\.\w+$/.test(f)) { f += ".html"; }
+    var team = TEAM_PAGES[f], main = $("main:not(#ngoTeamOff)"), note = $("#ngoTeamOff");
+    if (!team || !main) { return; }
+    var off = TEAMS_ON[team] === false;
+    main.style.display = off ? "none" : "";
+    if (off && !note) {
+      note = document.createElement("main");
+      note.id = "ngoTeamOff";
+      note.className = "content";
+      note.innerHTML = '<section class="section registration-box" style="text-align:center"><h2>This Page Isn\'t Available Right Now</h2>' +
+        '<p>We don\'t have this team running at the moment. Have a look at the rest of our teams.</p>' +
+        '<a class="registration-button" href="teams.html">See All Teams</a></section>';
+      main.parentNode.insertBefore(note, main);
+    }
+    if (note) { note.style.display = off ? "" : "none"; }
+  }
+
+  /* ---------------- YOUTH PAGE ---------------- */
+
+  function renderYouth(d) {
+    if (!$("#ytCards")) { return; }
+    var y = d.youthPage || {};
+    function set(id, v) { var e = $(id); if (e && v) { e.textContent = v; } }
+    set("#ytHeroText", y.heroText); set("#ytBadge", y.badge); set("#ytHeading", y.heading); set("#ytIntro", y.intro);
+    if ($("#ytBadge")) { $("#ytBadge").hidden = y.badge === ""; }
+    var ns = $("#ytNoticeSection");
+    if (ns) { ns.hidden = !(y.noticeTitle || y.noticeText); set("#ytNoticeTitle", y.noticeTitle); set("#ytNoticeText", y.noticeText); }
+
+    var a = shown(d.youthSections), cs = $("#ytCardsSection");
+    if (cs) { cs.hidden = !a.length; }
+    $("#ytCards").innerHTML = a.map(function (x, n) {
+      return '<article class="yt-card pd-reveal" style="--d:' + ((n % 3) * 0.1).toFixed(1) + 's">' +
+        (x.image ? '<div class="yt-card-img" style="' + bg(x.image) + '"></div>' : "") +
+        '<div class="yt-card-body">' + (x.kicker ? '<span class="yt-kicker">' + esc(x.kicker) + "</span>" : "") +
+        "<h3>" + esc(x.title) + "</h3>" + rich(x.text) + "</div></article>";
+    }).join("");
+
+    set("#ytEoiHeading", y.eoiHeading); set("#ytEoiText", y.eoiText); set("#ytEoiNote", y.eoiNote);
+    var b = $("#ytEoiBtn");
+    if (b) {
+      if (y.eoiLink) { b.href = y.eoiLink; }
+      if (y.eoiLabel) { b.textContent = y.eoiLabel; }
+    }
+    if (window.pdObserve) { window.pdObserve(document); }
+  }
+
   /* ---------------- CONTACT PAGE ---------------- */
 
   function renderContact(d) {
@@ -418,13 +483,14 @@
 
   function apply(d) {
     if (!d || typeof d !== "object") { log("apply: no data to use"); return; }
-    ["navTop", "navDropdown", "news", "sponsors", "seniorTeams", "coaches", "hire", "hireOptions", "hireCastles", "hireInfo", "shopProducts", "pathwayArticles", "programs", "teamsCards", "pathwayMap", "contactEmails", "contactPeople", "contactInfo"].forEach(function (k) {
+    TEAMS_ON = (d.teamsOn && typeof d.teamsOn === "object") ? d.teamsOn : {};
+    ["navTop", "navDropdown", "news", "sponsors", "seniorTeams", "coaches", "hire", "hireOptions", "hireCastles", "hireInfo", "shopProducts", "pathwayArticles", "programs", "teamsCards", "pathwayMap", "teamsOn", "youthPage", "youthSections", "contactEmails", "contactPeople", "contactInfo"].forEach(function (k) {
       log("data." + k + ": " + (Array.isArray(d[k]) ? d[k].length + " items" : (d[k] ? "present" : "MISSING")));
     });
     [[".nav-links", "top bar"], [".latest-news-section .latest-news-grid", "news grid"], [".sponsors-group", "sponsor group"]].forEach(function (c) {
       if (document.querySelector(c[0])) { log("page has " + c[1] + ": yes"); }
     });
-    [renderNav, renderNews, renderSponsors, renderSenior, renderHire, renderPathway, renderSponsorsPage, renderPrograms, renderTeams, renderPathMap, renderContact].forEach(function (fn) {
+    [renderNav, renderNews, renderSponsors, renderSenior, renderHire, renderPathway, renderSponsorsPage, renderPrograms, renderTeams, renderPathMap, renderYouth, renderTeamToggles, renderContact].forEach(function (fn) {
       try { fn(d); } catch (err) { if (window.console) { console.warn("content.js:", fn.name, err); } }
     });
   }
