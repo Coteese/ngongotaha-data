@@ -1,7 +1,8 @@
 /* =========================================================
    NGONGOTAHA AFC - content.js
    Loads site-content.json from the club data repo and fills in:
-   top bar, latest news, sponsors, senior teams + coaches, hire page.
+   top bar, latest news, sponsors, senior teams + coaches, hire page,
+   development articles, sponsors page and upcoming programs.
    (The shop is handled by shop.js, which reads window.SiteContentPromise.)
 
    If the data can't be loaded, the page keeps the content that is
@@ -217,6 +218,62 @@
     }
   }
 
+  /* ---------------- DEVELOPMENT PAGE: ARTICLES ---------------- */
+
+  function renderPathway(d) {
+    var box = $("#pathwayArticles");
+    if (!box || !Array.isArray(d.pathwayArticles)) { return; }
+    var a = shown(d.pathwayArticles), sec = $("#pdArticlesSection");
+    if (sec) { sec.hidden = !a.length; }
+    box.innerHTML = a.map(function (x) {
+      return '<article class="latest-news-card"><div class="latest-news-image"><img src="' + esc(x.image) + '" alt="" loading="lazy"></div>' +
+        '<div class="latest-news-content">' + (x.kicker ? '<span class="latest-news-kicker">' + esc(x.kicker) + "</span>" : "") +
+        "<h3>" + esc(x.title) + "</h3>" + rich(x.text) +
+        (x.link ? '<a class="read-story" href="' + esc(x.link) + '" target="_blank" rel="noopener noreferrer">' + esc(x.linkLabel || "Read more") + " \u2192</a>" : "") +
+        "</div></article>";
+    }).join("");
+    if (window.pdObserve) { window.pdObserve(box); }
+  }
+
+  /* ---------------- SPONSORS PAGE ---------------- */
+
+  function renderSponsorsPage(d) {
+    var grid = $("#sponsorsGrid");
+    if (!grid || !Array.isArray(d.sponsors)) { return; }
+    var a = shown(d.sponsors), sec = $("#sponsorsSection");
+    if (sec) { sec.hidden = !a.length; }
+    grid.innerHTML = a.map(function (s, n) {
+      var im = '<img src="' + esc(s.image) + '" alt="' + esc(s.name) + '" loading="lazy">';
+      var cls = "sp-card pd-reveal", st = ' style="--d:' + ((n % 4) * 0.08).toFixed(2) + 's"';
+      return s.link
+        ? '<a class="' + cls + '"' + st + ' href="' + esc(s.link) + '" target="_blank" rel="noopener noreferrer" title="' + esc(s.name) + '">' + im + "</a>"
+        : '<div class="' + cls + '"' + st + ">" + im + "</div>";
+    }).join("");
+    if (window.pdObserve) { window.pdObserve(grid); }
+  }
+
+  /* ---------------- PROGRAMS PAGE ---------------- */
+
+  function renderPrograms(d) {
+    var list = $("#programsList");
+    if (!list || !Array.isArray(d.programs)) { return; }
+    var a = shown(d.programs), empty = $("#programsEmpty");
+    if (empty) { empty.hidden = a.length > 0; }
+    list.innerHTML = a.map(function (x) {
+      var img = '<img src="' + esc(x.image) + '" alt="' + esc(x.title) + ' poster" loading="lazy">';
+      var poster = x.link
+        ? '<a class="prog-poster" href="' + esc(x.link) + '" target="_blank" rel="noopener noreferrer">' + img + "</a>"
+        : '<div class="prog-poster">' + img + "</div>";
+      return '<article class="prog pd-reveal">' + poster + '<div class="prog-info">' +
+        (x.kicker ? '<span class="prog-kicker">' + esc(x.kicker) + "</span>" : "") +
+        "<h3>" + esc(x.title) + "</h3>" +
+        (x.keyInfo ? '<div class="prog-keylabel">Key info</div><div class="prog-key">' + rich(x.keyInfo) + "</div>" : "") +
+        (x.link ? '<a class="registration-button prog-btn" href="' + esc(x.link) + '" target="_blank" rel="noopener noreferrer">' + esc(x.linkLabel || "Register now") + "</a>" : "") +
+        "</div></article>";
+    }).join("");
+    if (window.pdObserve) { window.pdObserve(list); }
+  }
+
   document.addEventListener("click", function (e) {
     var c = e.target.closest && e.target.closest(".castle-card[data-ngo]");
     if (!c) { return; }
@@ -228,13 +285,13 @@
 
   function apply(d) {
     if (!d || typeof d !== "object") { log("apply: no data to use"); return; }
-    ["navTop", "navDropdown", "news", "sponsors", "seniorTeams", "coaches", "hire", "hireOptions", "hireCastles", "hireInfo", "shopProducts"].forEach(function (k) {
+    ["navTop", "navDropdown", "news", "sponsors", "seniorTeams", "coaches", "hire", "hireOptions", "hireCastles", "hireInfo", "shopProducts", "pathwayArticles", "programs"].forEach(function (k) {
       log("data." + k + ": " + (Array.isArray(d[k]) ? d[k].length + " items" : (d[k] ? "present" : "MISSING")));
     });
     [[".nav-links", "top bar"], [".latest-news-section .latest-news-grid", "news grid"], [".sponsors-group", "sponsor group"]].forEach(function (c) {
       if (document.querySelector(c[0])) { log("page has " + c[1] + ": yes"); }
     });
-    [renderNav, renderNews, renderSponsors, renderSenior, renderHire].forEach(function (fn) {
+    [renderNav, renderNews, renderSponsors, renderSenior, renderHire, renderPathway, renderSponsorsPage, renderPrograms].forEach(function (fn) {
       try { fn(d); } catch (err) { if (window.console) { console.warn("content.js:", fn.name, err); } }
     });
   }
