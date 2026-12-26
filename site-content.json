@@ -195,18 +195,18 @@
       "id": "dmy3hchxh"
     },
     {
-      "menu": "nmy3hex0t",
-      "label": "About us",
-      "url": "aboutus.html",
-      "visible": true,
-      "id": "dmy3hgk3a"
-    },
-    {
       "label": "Teams",
       "url": "teams.html",
       "menu": "n7",
       "visible": true,
       "id": "dmy43f38t"
+    },
+    {
+      "menu": "nmy3hex0t",
+      "label": "About us",
+      "url": "aboutus.html",
+      "visible": true,
+      "id": "dmy3hgk3a"
     },
     {
       "menu": "nmy3hex0t",
