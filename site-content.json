@@ -740,7 +740,8 @@
       "tag": "",
       "link": "contact.html",
       "linkLabel": "Get in touch",
-      "visible": true
+      "visible": true,
+      "team": "senior"
     }
   ]
 }
