@@ -530,16 +530,6 @@
       "id": "cpmy43zul1"
     },
     {
-      "role": "Community Development",
-      "name": "Marvin Koeppen",
-      "image": "",
-      "email": "development@ngongotahafootball.co.nz",
-      "phone": "",
-      "bio": "",
-      "visible": true,
-      "id": "cpmy440prq"
-    },
-    {
       "role": "Junior Coordinator",
       "name": "Shaun Kapua",
       "image": "",
@@ -548,6 +538,16 @@
       "bio": "",
       "visible": true,
       "id": "cpmy441pu7"
+    },
+    {
+      "role": "Community Development",
+      "name": "Marvin Koeppen",
+      "image": "",
+      "email": "development@ngongotahafootball.co.nz",
+      "phone": "",
+      "bio": "",
+      "visible": true,
+      "id": "cpmy440prq"
     }
   ]
 }
