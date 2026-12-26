@@ -236,6 +236,13 @@
       "menu": "nmy3hex0t",
       "visible": true,
       "id": "dmy43edt4"
+    },
+    {
+      "label": "Youth Teams",
+      "url": "youth.html",
+      "menu": "n7",
+      "visible": true,
+      "id": "dmy51viuu"
     }
   ],
   "coaches": [
