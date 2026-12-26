@@ -443,5 +443,17 @@
       "id": "supporter-gear",
       "label": "Supporter Gear"
     }
+  ],
+  "programs": [
+    {
+      "title": "Children's First Community Project",
+      "kicker": "Completely free each Saturday",
+      "image": "https://coteese.github.io/ngongotaha-data/images/my42fcyq-children-first-community-footb.png",
+      "keyInfo": "We will run throughout term 1 until the school holidays",
+      "link": "",
+      "linkLabel": "",
+      "visible": true,
+      "id": "prmy42gv1a"
+    }
   ]
 }
