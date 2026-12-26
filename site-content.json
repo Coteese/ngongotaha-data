@@ -518,6 +518,16 @@
       "bio": "All general enquirys",
       "visible": true,
       "id": "cpmy43s6zo"
+    },
+    {
+      "role": "Treasurer",
+      "name": "Matthew McGhie",
+      "image": "",
+      "email": "treasurer@ngongotahafootball.co.nz",
+      "phone": "",
+      "bio": "",
+      "visible": true,
+      "id": "cpmy43zul1"
     }
   ]
 }
