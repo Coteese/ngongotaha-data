@@ -688,7 +688,8 @@
       "tag": "Coming soon",
       "link": "player-development.html",
       "linkLabel": "See the pathway",
-      "visible": true
+      "visible": true,
+      "team": "youth"
     },
     {
       "id": "pm7",
