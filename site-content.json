@@ -623,7 +623,8 @@
       "tag": "",
       "link": "junior-teams.html",
       "linkLabel": "Find out more",
-      "visible": true
+      "visible": true,
+      "team": "junior"
     },
     {
       "id": "pm2",
