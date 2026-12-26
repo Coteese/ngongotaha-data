@@ -497,5 +497,17 @@
       "text": "Questions about the club, teams or registrations.",
       "visible": true
     }
+  ],
+  "contactPeople": [
+    {
+      "role": "President",
+      "name": "Shaun Kapua",
+      "image": "",
+      "email": "president@ngongotahafootball.co.nz",
+      "phone": "",
+      "bio": "",
+      "visible": true,
+      "id": "cpmy43qzxw"
+    }
   ]
 }
