@@ -551,5 +551,37 @@
       "visible": true,
       "id": "pwmy4533j2"
     }
+  ],
+  "teamsCards": [
+    {
+      "id": "tc1",
+      "kicker": "SENIOR FOOTBALL",
+      "title": "Senior Teams",
+      "text": "Men's and women's senior football, from our First Team in the LOTTO NRFL Southern Conference through to our Bay of Plenty teams.",
+      "image": "mens.jpg",
+      "link": "senior-teams.html",
+      "linkLabel": "View Senior Teams",
+      "visible": true
+    },
+    {
+      "id": "tc2",
+      "kicker": "JUNIOR & YOUTH FOOTBALL",
+      "title": "Junior & Youth Teams",
+      "text": "From our youngest players through to our junior grades, with a clear pathway as players grow.",
+      "image": "cr2.jpg",
+      "link": "junior-teams.html",
+      "linkLabel": "View Junior Teams",
+      "visible": true
+    },
+    {
+      "id": "tc3",
+      "kicker": "WOMEN'S FOOTBALL",
+      "title": "Women's Teams",
+      "text": "A new chapter for the club. Join the beginning of women's football at Ngongotahā.",
+      "image": "ngo-jessie.jpg",
+      "link": "womens-teams.html",
+      "linkLabel": "View Women's Teams",
+      "visible": true
+    }
   ]
 }
