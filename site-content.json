@@ -79,7 +79,7 @@
     },
     {
       "id": "history",
-      "featured": true,
+      "featured": false,
       "image": "drone.jpg",
       "kicker": "60 YEARS OF NGONGOTAHĀ AFC",
       "date": "1966 → 2026",
