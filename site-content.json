@@ -479,5 +479,14 @@
       "visible": true,
       "id": "prmy42i0vs"
     }
-  ]
+  ],
+  "contactInfo": {
+    "intro": "Club office",
+    "phone": "",
+    "address": "Stembridge Road, \nNgongotahā, \nRotorua 3010",
+    "mapLink": "https://maps.app.goo.gl/xpJf8wGsvXJUsWh19",
+    "hours": "8am - 4pm",
+    "facebook": "https://www.facebook.com/NgongotahaAFC",
+    "instagram": "https://www.instagram.com/ngongotahaafc/"
+  }
 }
