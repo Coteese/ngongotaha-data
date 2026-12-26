@@ -22,7 +22,7 @@
   ],
   "matchesPlayed": 0,
   "totalGoals": 11,
-  "updated": "2026-12-26T06:44:38.113Z",
+  "updated": "2026-12-26T06:45:49.659Z",
   "teams": [
     {
       "id": "tmvoj6xk41vyf",
@@ -99,6 +99,17 @@
       "email": "",
       "format": "3v3 • No goalkeeper • 3 × 8 minute games",
       "training": "Tuesday & Thursday",
+      "location": "Ngongotahā Domain"
+    },
+    {
+      "id": "tmy422h6tn2nl",
+      "name": "Comet",
+      "grade": "8th Grade",
+      "coach": "Kyle Hetherington",
+      "manager": "",
+      "email": "",
+      "format": "5v5 • Goalkeeper • 2 × 20 minute games",
+      "training": "Wednesdays",
       "location": "Ngongotahā Domain"
     },
     {
