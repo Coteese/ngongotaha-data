@@ -274,6 +274,73 @@
     if (window.pdObserve) { window.pdObserve(list); }
   }
 
+  /* ---------------- TEAMS PAGE ---------------- */
+
+  function renderTeams(d) {
+    var grid = $("#teamsGrid");
+    if (!grid) { return; }
+    var t = d.teamsPage || {};
+    if (t.intro && $("#tlIntro")) { $("#tlIntro").textContent = t.intro; }
+    if (t.ctaHeading && $("#tlCtaHeading")) { $("#tlCtaHeading").textContent = t.ctaHeading; }
+    if (t.ctaText && $("#tlCtaText")) { $("#tlCtaText").textContent = t.ctaText; }
+    if (!Array.isArray(d.teamsCards)) { return; }
+    var a = shown(d.teamsCards), sec = $("#tlSection");
+    if (sec) { sec.hidden = !a.length; }
+    grid.innerHTML = a.map(function (x, n) {
+      return '<a class="tl-card pd-reveal" style="--d:' + (n * 0.1).toFixed(1) + "s;" + bg(x.image) + '" href="' + esc(x.link || "#") + '">' +
+        '<div class="tl-card-body"><span class="tl-kicker">' + esc(x.kicker) + "</span><h3>" + esc(x.title) + "</h3>" +
+        (x.text ? "<p>" + esc(x.text) + "</p>" : "") +
+        '<span class="tl-link">' + esc(x.linkLabel || "View teams") + " <span>\u2192</span></span></div></a>";
+    }).join("");
+    if (window.pdObserve) { window.pdObserve(grid); }
+  }
+
+  /* ---------------- CONTACT PAGE ---------------- */
+
+  function renderContact(d) {
+    if (!$("#ctEmails")) { return; }
+    var c = d.contactInfo || {};
+
+    var emails = shown(d.contactEmails), es = $("#ctEmailsSection");
+    if (es) { es.hidden = !emails.length; }
+    if ($("#ctIntro")) { $("#ctIntro").textContent = c.intro || ""; $("#ctIntro").hidden = !c.intro; }
+    $("#ctEmails").innerHTML = emails.map(function (x) {
+      return '<a class="ct-email" href="mailto:' + esc(x.email) + '"><small>' + esc(x.label) + "</small><strong>" + esc(x.email) + "</strong>" +
+        (x.text ? "<span>" + esc(x.text) + "</span>" : "") + "</a>";
+    }).join("");
+
+    var people = shown(d.contactPeople), ps = $("#ctPeopleSection");
+    if (ps) { ps.hidden = !people.length; }
+    $("#ctPeople").innerHTML = people.map(function (x) {
+      var ph = x.image ? '<div class="ct-photo" role="img" aria-label="' + esc(x.name) + '" style="' + bg(x.image) + '"></div>'
+        : '<div class="ct-photo">' + esc(String(x.name || "?").charAt(0)) + "</div>";
+      return '<article class="ct-person pd-reveal">' + ph + '<div class="ct-person-body"><span class="ct-role">' + esc(x.role) + "</span><h3>" + esc(x.name) + "</h3>" +
+        (x.bio ? "<p>" + esc(x.bio) + "</p>" : "") +
+        (x.email ? '<a href="mailto:' + esc(x.email) + '">' + esc(x.email) + "</a>" : "") +
+        (x.phone ? '<a href="tel:' + esc(String(x.phone).replace(/[^0-9+]/g, "")) + '">' + esc(x.phone) + "</a>" : "") +
+        "</div></article>";
+    }).join("");
+
+    var cards = [];
+    if (c.phone) { cards.push(["Phone", '<a href="tel:' + esc(String(c.phone).replace(/[^0-9+]/g, "")) + '">' + esc(c.phone) + "</a>"]); }
+    if (c.address) { cards.push(["Address", esc(c.address).replace(/\n/g, "<br>")]); }
+    if (c.hours) { cards.push(["When to reach us", esc(c.hours).replace(/\n/g, "<br>")]); }
+    var fs = $("#ctFindSection");
+    if ($("#ctFind")) { $("#ctFind").innerHTML = cards.map(function (x) { return '<div class="ct-find-card"><b>' + x[0] + "</b><p>" + x[1] + "</p></div>"; }).join(""); }
+
+    var btns = [];
+    if (c.mapLink) { btns.push(["Get directions", c.mapLink]); }
+    if (c.facebook) { btns.push(["Facebook", c.facebook]); }
+    if (c.instagram) { btns.push(["Instagram", c.instagram]); }
+    if ($("#ctButtons")) {
+      $("#ctButtons").innerHTML = btns.map(function (b) {
+        return '<a class="registration-button" href="' + esc(b[1]) + '" target="_blank" rel="noopener noreferrer">' + b[0] + "</a>";
+      }).join("");
+    }
+    if (fs) { fs.hidden = !cards.length && !btns.length; }
+    if (window.pdObserve) { window.pdObserve(document); }
+  }
+
   document.addEventListener("click", function (e) {
     var c = e.target.closest && e.target.closest(".castle-card[data-ngo]");
     if (!c) { return; }
@@ -285,13 +352,13 @@
 
   function apply(d) {
     if (!d || typeof d !== "object") { log("apply: no data to use"); return; }
-    ["navTop", "navDropdown", "news", "sponsors", "seniorTeams", "coaches", "hire", "hireOptions", "hireCastles", "hireInfo", "shopProducts", "pathwayArticles", "programs"].forEach(function (k) {
+    ["navTop", "navDropdown", "news", "sponsors", "seniorTeams", "coaches", "hire", "hireOptions", "hireCastles", "hireInfo", "shopProducts", "pathwayArticles", "programs", "teamsCards", "contactEmails", "contactPeople", "contactInfo"].forEach(function (k) {
       log("data." + k + ": " + (Array.isArray(d[k]) ? d[k].length + " items" : (d[k] ? "present" : "MISSING")));
     });
     [[".nav-links", "top bar"], [".latest-news-section .latest-news-grid", "news grid"], [".sponsors-group", "sponsor group"]].forEach(function (c) {
       if (document.querySelector(c[0])) { log("page has " + c[1] + ": yes"); }
     });
-    [renderNav, renderNews, renderSponsors, renderSenior, renderHire, renderPathway, renderSponsorsPage, renderPrograms].forEach(function (fn) {
+    [renderNav, renderNews, renderSponsors, renderSenior, renderHire, renderPathway, renderSponsorsPage, renderPrograms, renderTeams, renderContact].forEach(function (fn) {
       try { fn(d); } catch (err) { if (window.console) { console.warn("content.js:", fn.name, err); } }
     });
   }
