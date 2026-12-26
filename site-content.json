@@ -188,18 +188,18 @@
       "id": "dmy3h3gvm"
     },
     {
-      "menu": "nmy3hb5ep",
-      "label": "Venue and castle's hire",
-      "url": "hire.html",
-      "visible": true,
-      "id": "dmy3hchxh"
-    },
-    {
       "label": "Teams",
       "url": "teams.html",
       "menu": "n7",
       "visible": true,
       "id": "dmy43f38t"
+    },
+    {
+      "menu": "nmy3hb5ep",
+      "label": "Venue and castle's hire",
+      "url": "hire.html",
+      "visible": true,
+      "id": "dmy3hchxh"
     },
     {
       "menu": "nmy3hex0t",
