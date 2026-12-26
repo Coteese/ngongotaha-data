@@ -295,6 +295,72 @@
     if (window.pdObserve) { window.pdObserve(grid); }
   }
 
+  /* ---------------- TEAMS PAGE: PATHWAY MAP ---------------- */
+
+  var FORMS = {
+    "3v3": [[1, 2]], "5v5": [[1], [2, 2]], "7v7": [[1], [2, 3, 1]], "9v9": [[1], [3, 3, 2]], "11v11": [[1], [4, 4, 2]]
+  };
+  var FORMS_FLAT = { "3v3": [1, 2], "5v5": [1, 2, 2], "7v7": [1, 2, 3, 1], "9v9": [1, 3, 3, 2], "11v11": [1, 4, 4, 2] };
+
+  function pitchSvg(fmt, dashed) {
+    var W = 160, H = 100, o = "", sw = dashed ? ' stroke-dasharray="5 4"' : "";
+    o += '<rect x="2" y="2" width="156" height="96" fill="#222" stroke="#fff" stroke-width="2"' + sw + "/>";
+    o += '<line x1="80" y1="2" x2="80" y2="98" stroke="#fff" stroke-width="1.5"/>';
+    if (fmt !== "play") {
+      o += '<circle cx="80" cy="50" r="11" fill="none" stroke="#fff" stroke-width="1.3"/>';
+      o += '<rect x="2" y="32" width="16" height="36" fill="none" stroke="#fff" stroke-width="1.3"/><rect x="142" y="32" width="16" height="36" fill="none" stroke="#fff" stroke-width="1.3"/>';
+    }
+    var dots = [];
+    if (fmt === "play") {
+      dots = [[30, 30, 0], [48, 68, 0], [64, 40, 0], [100, 28, 1], [118, 62, 1], [132, 40, 1]];
+    } else {
+      var lines = FORMS_FLAT[fmt] || FORMS_FLAT["11v11"];
+      lines.forEach(function (n, li) {
+        var x = li === 0 && lines[0] === 1 && fmt !== "3v3" ? 10 : 16 + li * (58 / Math.max(lines.length - 1, 1));
+        for (var k = 0; k < n; k++) {
+          var y = 12 + (k + 0.5) * (76 / n);
+          dots.push([x, y, 0]); dots.push([W - x, y, 1]);
+        }
+      });
+    }
+    dots.forEach(function (d) {
+      o += '<circle cx="' + d[0].toFixed(1) + '" cy="' + d[1].toFixed(1) + '" r="4" fill="' + (d[2] ? "#fff" : "#ff6a00") + '"/>';
+    });
+    return '<svg class="pm-pitch" viewBox="0 0 160 100" role="img" aria-hidden="true">' + o + "</svg>";
+  }
+
+  function renderPathMap(d) {
+    var grid = $("#pmGrid");
+    if (!grid || !Array.isArray(d.pathwayMap)) { return; }
+    var all = shown(d.pathwayMap);
+    var steps = all.filter(function (x) { return x.kind !== "extra"; });
+    var extras = all.filter(function (x) { return x.kind === "extra"; });
+
+    function card(x, n) {
+      var top = x.kind === "top";
+      return '<a class="pm-card pd-reveal' + (top ? " pm-top" : "") + '" style="--d:' + ((n % 4) * 0.08).toFixed(2) + 's" href="' + esc(x.link || "#") + '">' +
+        (top ? "" : pitchSvg(x.format, !!x.tag)) +
+        '<div class="pm-label">' + esc(x.label) + (x.tag ? '<span class="pm-tag">' + esc(x.tag) + "</span>" : "") + "</div>" +
+        "<h3>" + esc(x.title) + "</h3>" + (x.text ? "<p>" + esc(x.text) + "</p>" : "") +
+        '<span class="pm-go">' + esc(x.linkLabel || "Find out more") + " <span>\u2192</span></span></a>";
+    }
+
+    var sec = $("#pmSection");
+    if (sec) { sec.hidden = !all.length; }
+    grid.innerHTML = steps.map(card).join("");
+
+    var ex = $("#pmExtra");
+    if (ex) {
+      ex.hidden = !extras.length;
+      $("#pmExtraGrid").innerHTML = extras.map(function (x, n) {
+        return '<a class="pm-card pd-reveal" style="--d:' + (n * 0.1).toFixed(1) + 's" href="' + esc(x.link || "#") + '">' + pitchSvg(x.format, false) +
+          '<div class="pm-body"><div class="pm-label">' + esc(x.label) + "</div><h3>" + esc(x.title) + "</h3>" +
+          (x.text ? "<p>" + esc(x.text) + "</p>" : "") + '<span class="pm-go">' + esc(x.linkLabel || "Find out more") + " <span>\u2192</span></span></div></a>";
+      }).join("");
+    }
+    if (window.pdObserve) { window.pdObserve(sec || document); }
+  }
+
   /* ---------------- CONTACT PAGE ---------------- */
 
   function renderContact(d) {
@@ -352,13 +418,13 @@
 
   function apply(d) {
     if (!d || typeof d !== "object") { log("apply: no data to use"); return; }
-    ["navTop", "navDropdown", "news", "sponsors", "seniorTeams", "coaches", "hire", "hireOptions", "hireCastles", "hireInfo", "shopProducts", "pathwayArticles", "programs", "teamsCards", "contactEmails", "contactPeople", "contactInfo"].forEach(function (k) {
+    ["navTop", "navDropdown", "news", "sponsors", "seniorTeams", "coaches", "hire", "hireOptions", "hireCastles", "hireInfo", "shopProducts", "pathwayArticles", "programs", "teamsCards", "pathwayMap", "contactEmails", "contactPeople", "contactInfo"].forEach(function (k) {
       log("data." + k + ": " + (Array.isArray(d[k]) ? d[k].length + " items" : (d[k] ? "present" : "MISSING")));
     });
     [[".nav-links", "top bar"], [".latest-news-section .latest-news-grid", "news grid"], [".sponsors-group", "sponsor group"]].forEach(function (c) {
       if (document.querySelector(c[0])) { log("page has " + c[1] + ": yes"); }
     });
-    [renderNav, renderNews, renderSponsors, renderSenior, renderHire, renderPathway, renderSponsorsPage, renderPrograms, renderTeams, renderContact].forEach(function (fn) {
+    [renderNav, renderNews, renderSponsors, renderSenior, renderHire, renderPathway, renderSponsorsPage, renderPrograms, renderTeams, renderPathMap, renderContact].forEach(function (fn) {
       try { fn(d); } catch (err) { if (window.console) { console.warn("content.js:", fn.name, err); } }
     });
   }
