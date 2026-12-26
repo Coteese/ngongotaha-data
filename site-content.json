@@ -181,18 +181,18 @@
       "id": "dmy3fvnuw"
     },
     {
-      "menu": "nmy3g5r4u",
-      "label": "Children's First Project",
-      "url": "cr1.html",
-      "visible": true,
-      "id": "dmy3h3gvm"
-    },
-    {
       "label": "Teams",
       "url": "teams.html",
       "menu": "n7",
       "visible": true,
       "id": "dmy43f38t"
+    },
+    {
+      "menu": "nmy3g5r4u",
+      "label": "Children's First Project",
+      "url": "cr1.html",
+      "visible": true,
+      "id": "dmy3h3gvm"
     },
     {
       "menu": "nmy3hb5ep",
