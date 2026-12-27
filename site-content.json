@@ -743,5 +743,13 @@
       "visible": true,
       "team": "senior"
     }
-  ]
+  ],
+  "teamsOn": {
+    "senior": true,
+    "seniorMen": true,
+    "bay1": true,
+    "youth": false,
+    "junior": true,
+    "womens": true
+  }
 }
