@@ -748,7 +748,7 @@
     "senior": true,
     "seniorMen": true,
     "bay1": true,
-    "youth": false,
+    "youth": true,
     "junior": true,
     "womens": true
   }
