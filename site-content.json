@@ -63,6 +63,14 @@
       "dropdown": true,
       "visible": true,
       "id": "nmy3hex0t"
+    },
+    {
+      "label": "Club Shop",
+      "url": "https://footballunlimited.co.nz/collections/ngongotaha-football-club",
+      "newTab": true,
+      "dropdown": false,
+      "visible": true,
+      "id": "nmy571pmx"
     }
   ],
   "news": [
