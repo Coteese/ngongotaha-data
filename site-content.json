@@ -248,15 +248,6 @@
   ],
   "coaches": [
     {
-      "id": "c1",
-      "team": "First Team",
-      "name": "Marvin Koeppen",
-      "role": "Head Coach",
-      "image": "headcoach1.jpg",
-      "visible": true,
-      "bio": "UEFA B-Licensed coach focused on strategy, performance and player development."
-    },
-    {
       "id": "c2",
       "team": "First Team",
       "name": "Ciaran",
