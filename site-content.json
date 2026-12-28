@@ -248,15 +248,6 @@
   ],
   "coaches": [
     {
-      "id": "c2",
-      "team": "First Team",
-      "name": "Ciaran",
-      "role": "Assistant Coach",
-      "image": "assistant1.jpg",
-      "visible": true,
-      "bio": "Supports tactical planning, training and individual player development."
-    },
-    {
       "id": "c3",
       "team": "Reserves",
       "name": "Brendan Squibb",
