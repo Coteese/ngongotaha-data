@@ -246,17 +246,7 @@
       "id": "dmy43edt4"
     }
   ],
-  "coaches": [
-    {
-      "id": "c2",
-      "team": "First Team",
-      "name": "Ciaran",
-      "role": "Assistant Coach",
-      "image": "assistant1.jpg",
-      "visible": true,
-      "bio": "Supports tactical planning, training and individual player development."
-    }
-  ],
+  "coaches": [],
   "seniorTeams": [
     {
       "id": "st1",
