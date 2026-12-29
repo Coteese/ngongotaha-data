@@ -246,17 +246,7 @@
       "id": "dmy43edt4"
     }
   ],
-  "coaches": [
-    {
-      "name": "Test",
-      "role": "psh",
-      "team": "sgfsh",
-      "image": "",
-      "bio": "",
-      "visible": true,
-      "id": "cmy8956yc"
-    }
-  ],
+  "coaches": [],
   "seniorTeams": [
     {
       "id": "st1",
