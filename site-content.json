@@ -723,6 +723,6 @@
     "bay1": true,
     "youth": true,
     "junior": true,
-    "womens": true
+    "womens": false
   }
 }
