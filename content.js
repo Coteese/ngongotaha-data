@@ -183,12 +183,29 @@
       }).join("");
     }
 
-    var coaches = $(".senior-coaches-grid");
+    var coaches = $(".senior-coaches-grid"), cs = $("#coachesSection");
     if (coaches && Array.isArray(d.coaches)) {
-      coaches.innerHTML = shown(d.coaches).map(function (x) {
+      var list = shown(d.coaches);
+      coaches.innerHTML = list.map(function (x) {
         return personCard(x.team, x.name, "<p><strong>" + esc(x.role) + "</strong></p>" + rich(x.bio), x.image);
       }).join("");
+      /* No coaches listed: the whole Coaching Team section is hidden. */
+      if (cs) { cs.style.display = list.length ? "" : "none"; }
     }
+  }
+
+  /* ---------------- EDITABLE WORDING ----------------
+     Any element with data-edit="group.key" takes its words from d.group.key.
+     Blank = hide that bit; not saved yet = keep the wording already on the page. */
+
+  function renderEditable(d) {
+    document.querySelectorAll("[data-edit]").forEach(function (n) {
+      var parts = n.getAttribute("data-edit").split(".");
+      var g = d[parts[0]];
+      if (!g || typeof g !== "object" || !Object.prototype.hasOwnProperty.call(g, parts[1])) { return; }
+      var v = String(g[parts[1]] == null ? "" : g[parts[1]]).trim();
+      if (v) { n.textContent = v; n.style.display = ""; } else { n.style.display = "none"; }
+    });
   }
 
   /* ---------------- HIRE PAGE ---------------- */
@@ -484,13 +501,13 @@
   function apply(d) {
     if (!d || typeof d !== "object") { log("apply: no data to use"); return; }
     TEAMS_ON = (d.teamsOn && typeof d.teamsOn === "object") ? d.teamsOn : {};
-    ["navTop", "navDropdown", "news", "sponsors", "seniorTeams", "coaches", "hire", "hireOptions", "hireCastles", "hireInfo", "shopProducts", "pathwayArticles", "programs", "teamsCards", "pathwayMap", "teamsOn", "youthPage", "youthSections", "contactEmails", "contactPeople", "contactInfo"].forEach(function (k) {
+    ["navTop", "navDropdown", "news", "sponsors", "seniorTeams", "coaches", "hire", "hireOptions", "hireCastles", "hireInfo", "shopProducts", "pathwayArticles", "programs", "teamsCards", "pathwayMap", "teamsOn", "seniorPage", "youthPage", "youthSections", "contactEmails", "contactPeople", "contactInfo"].forEach(function (k) {
       log("data." + k + ": " + (Array.isArray(d[k]) ? d[k].length + " items" : (d[k] ? "present" : "MISSING")));
     });
     [[".nav-links", "top bar"], [".latest-news-section .latest-news-grid", "news grid"], [".sponsors-group", "sponsor group"]].forEach(function (c) {
       if (document.querySelector(c[0])) { log("page has " + c[1] + ": yes"); }
     });
-    [renderNav, renderNews, renderSponsors, renderSenior, renderHire, renderPathway, renderSponsorsPage, renderPrograms, renderTeams, renderPathMap, renderYouth, renderTeamToggles, renderContact].forEach(function (fn) {
+    [renderNav, renderNews, renderSponsors, renderSenior, renderHire, renderPathway, renderSponsorsPage, renderPrograms, renderTeams, renderPathMap, renderYouth, renderTeamToggles, renderEditable, renderContact].forEach(function (fn) {
       try { fn(d); } catch (err) { if (window.console) { console.warn("content.js:", fn.name, err); } }
     });
   }
