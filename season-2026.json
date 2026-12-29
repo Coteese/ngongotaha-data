@@ -2,7 +2,6 @@
   "season": 2026,
   "baseline": {
     "Arno Greyling": 5,
-    "Olly Atkinson": 3,
     "Harshay Kumar": 3
   },
   "matches": [],
@@ -14,15 +13,11 @@
     {
       "name": "Harshay Kumar",
       "goals": 3
-    },
-    {
-      "name": "Olly Atkinson",
-      "goals": 3
     }
   ],
   "matchesPlayed": 0,
-  "totalGoals": 11,
-  "updated": "2026-12-27T03:50:32.216Z",
+  "totalGoals": 8,
+  "updated": "2026-12-29T05:18:48.328Z",
   "teams": [
     {
       "id": "tmvoj6xk41vyf",
