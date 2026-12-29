@@ -1,18 +1,11 @@
 {
   "season": 2026,
-  "baseline": {
-    "Arno Greyling": 5
-  },
+  "baseline": {},
   "matches": [],
-  "scorers": [
-    {
-      "name": "Arno Greyling",
-      "goals": 5
-    }
-  ],
+  "scorers": [],
   "matchesPlayed": 0,
-  "totalGoals": 5,
-  "updated": "2026-12-29T05:18:53.544Z",
+  "totalGoals": 0,
+  "updated": "2026-12-29T05:18:58.627Z",
   "teams": [
     {
       "id": "tmvoj6xk41vyf",
